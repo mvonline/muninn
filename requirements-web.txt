@@ -1,0 +1,2 @@
+# Add when implementing the web crawler loader
+crawl4ai>=0.3,<1.0

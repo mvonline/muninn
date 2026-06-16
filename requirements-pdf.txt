@@ -1,0 +1,3 @@
+# Add when implementing the PDF loader
+pymupdf>=1.24,<2.0
+pdfplumber>=0.10,<1.0

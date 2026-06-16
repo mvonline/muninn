@@ -1,0 +1,50 @@
+# Production overrides — use together with base compose file:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Or set COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml in your CI env.
+
+name: vector-prod
+
+services:
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: []                             # not exposed externally; pipeline talks on internal network
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+      QDRANT__STORAGE__STORAGE_PATH: /qdrant/storage
+      QDRANT__STORAGE__SNAPSHOTS_PATH: /qdrant/snapshots
+    volumes:
+      - /opt/vector/qdrant/storage:/qdrant/storage
+      - /opt/vector/qdrant/snapshots:/qdrant/snapshots
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+    restart: always
+
+  pipeline:
+    build:
+      context: .
+      target: prod                        # prod stage COPYs source into image
+    env_file: /etc/vector/.env            # secrets managed outside repo on the host
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - model_cache:/root/.cache          # keep model weights across deploys
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    restart: on-failure
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+volumes:
+  model_cache:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/vector/model_cache     # host path — survives container removal

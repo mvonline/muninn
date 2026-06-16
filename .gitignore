@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+data/
+qdrant_data/
+model_cache/
+.jupyter/
+*.ipynb_checkpoints/

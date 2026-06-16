@@ -1,0 +1,28 @@
+# Core — Confluence + PDF ingestion, Qdrant, embeddings
+
+langchain>=0.3,<0.4
+langchain-community>=0.3,<0.4
+langchain-huggingface>=0.1,<0.2
+langchain-qdrant>=0.2,<0.3
+qdrant-client>=1.9,<2.0
+sentence-transformers>=3.0,<4.0
+beautifulsoup4>=4.12,<5.0
+markdownify>=0.11,<1.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+
+# PDF
+pymupdf>=1.24,<2.0
+pdfplumber>=0.10,<1.0
+
+# DOCX
+python-docx>=1.0,<2.0
+
+# Web
+crawl4ai>=0.3,<1.0
+
+# UI
+streamlit>=1.35,<2.0
+
+# LLM (local Ollama)
+ollama>=0.3,<1.0
