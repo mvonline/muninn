@@ -1,6 +1,8 @@
-# Vector Knowledge Base Pipeline
+# Muninn
 
-A pipeline for ingesting heterogeneous document types into a vector database to power AI/RAG applications.
+> *In Norse mythology, Muninn is Odin's raven of memory — sent out each day to gather knowledge from the world and return with it.*
+
+A self-hosted RAG pipeline that ingests your codebase, docs, and tickets into a vector database and lets you query them through a local LLM.
 
 ## Document Sources
 
